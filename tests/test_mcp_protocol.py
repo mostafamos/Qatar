@@ -116,3 +116,13 @@ async def test_opportunity_prompt_tracks_enabled_catalog(frozen):
         assert "sample_tenders_post_write" not in prompt
         assert "sample_tenders_get_secret" not in prompt
     assert "sample_programs_lookup" in (frozen / "opportunity-prompt.md").read_text()
+
+
+async def test_opportunity_search_protocol_with_disabled_sources(frozen):
+    async with Client(build(frozen, True), timeout=5) as client:
+        result = await client.call_tool("opportunity_search", {"query": "gaming"})
+        payload = result.structured_content
+        assert payload["query"]["original"] == "gaming"
+        assert payload["actionable_opportunities"] == []
+        assert payload["calls"] == 0
+        assert len(payload["skipped_sources"]) == 2
