@@ -2,7 +2,7 @@
 
 ## Delivery
 
-Destination is the private GitHub repository `mostafamos/qatar-opportunity-mcp`. The implementation is committed locally on `main`. GitHub's authenticated account resolved to `mostafamos`, the repository lookup returned HTTP 404, and the integration rejected `createRepository` with “Resource not accessible by integration.” Remote publication and GitHub Actions execution are pending repository creation and connector write access.
+The tested implementation was published to the public GitHub repository [mostafamos/Qatar](https://github.com/mostafamos/Qatar) on `main` at commit `59b2bc7`. The GitHub Actions workflow reports CI results for each published commit.
 
 ## Source results
 
