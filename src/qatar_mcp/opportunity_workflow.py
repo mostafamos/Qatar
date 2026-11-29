@@ -154,7 +154,7 @@ async def search(
                         "source_url": url,
                         "dataset_id": row.get("dataset_id"),
                         "relevance": "adjacent"
-                        if adjacent and not relevant
+                        if adjacent
                         else "related",
                         "eligibility": "unknown",
                         "deadline": None,
