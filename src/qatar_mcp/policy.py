@@ -35,7 +35,12 @@ def rejection(provider, method, path, operation):
         return "Only reviewed GET routes are supported"
     if provider.get("paid") or provider["source_type"] == "third_party":
         return "Paid and third-party scraper execution is disabled"
-    if operation["security"] and {} not in operation["security"]:
+    reviewed_public = provider.get("anonymous_get", {}).get(path)
+    if (
+        operation["security"]
+        and {} not in operation["security"]
+        and not reviewed_public
+    ):
         return "The spec declares authentication"
     if not safe_path(path, template=True) or re.search(
         r"/(?:exports?|admin|attachments|bulk)(?:[/{]|$)", path, re.I

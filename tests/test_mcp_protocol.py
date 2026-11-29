@@ -102,3 +102,17 @@ async def test_streamable_http_route(frozen):
         assert result.structured_content["provenance"]["original_urls"] == [
             "https://example.org/synthetic-pilot",
         ]
+
+
+async def test_opportunity_prompt_tracks_enabled_catalog(frozen):
+    async with Client(build(frozen, True)) as client:
+        response = await client.get_prompt(
+            "opportunity_workflow", {"objective": "Assess a Qatar AI pilot"}
+        )
+        prompt = response.messages[0].content.text
+        assert "Assess a Qatar AI pilot" in prompt
+        assert "Fixture mode: True" in prompt
+        assert all(tool.name in prompt for tool in await client.list_tools())
+        assert "sample_tenders_post_write" not in prompt
+        assert "sample_tenders_get_secret" not in prompt
+    assert "sample_programs_lookup" in (frozen / "opportunity-prompt.md").read_text()

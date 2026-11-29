@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 import ipaddress
 import json
+import os
 import re
 import socket
 import time
@@ -35,6 +36,19 @@ class PublicTransport(httpx.AsyncHTTPTransport):
         request.extensions["sni_hostname"] = host
         request.url = request.url.copy_with(host=addresses[0])
         return await super().handle_async_request(request)
+
+
+def runtime_transport():
+    if os.environ.get("QATAR_MCP_USE_HTTPS_PROXY") != "1":
+        return PublicTransport()
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    if not proxy or httpx.URL(proxy).scheme not in {"http", "https"}:
+        raise ValueError(
+            "A trusted HTTP(S) egress proxy must be configured when proxy mode is enabled"
+        )
+    # The operator's egress proxy resolves remote names and must enforce public-only policy.
+    # HTTPX still verifies target TLS and GuardedClient enforces the reviewed origin and route.
+    return httpx.AsyncHTTPTransport(proxy=proxy, trust_env=True)
 
 
 def retry_delay(header):
@@ -87,7 +101,7 @@ class GuardedClient(httpx.AsyncClient):
         self.max_bytes = 64_000
         super().__init__(
             base_url=provider["base_url"],
-            transport=transport or PublicTransport(),
+            transport=transport or runtime_transport(),
             timeout=8,
             follow_redirects=False,
             trust_env=False,

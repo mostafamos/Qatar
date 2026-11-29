@@ -31,6 +31,31 @@ unverified evidence. Cite original source links and state when none can be
 verified. Do not submit applications, contact anyone or schedule monitoring."""
 
 
+DEFAULT_OBJECTIVE = (
+    "Find Qatar business opportunities for a US$100,000 team with five AI engineers"
+)
+
+
+def opportunity_prompt(catalog, objective=DEFAULT_OBJECTIVE):
+    catalog_lines = [
+        f"- {provider['display_name']} ({provider['category']}): "
+        + ", ".join(op["tool_name"] for op in provider["operations"] if op["enabled"])
+        for provider in catalog["providers"]
+        if any(op["enabled"] for op in provider["operations"])
+    ]
+    available = "\n".join(catalog_lines) or "- No upstream tools enabled."
+    return (
+        f"Research objective: {objective}\n"
+        f"Fixture mode: {catalog['fixture']}. Label fixture evidence as synthetic.\n\n"
+        f"{WORKFLOW}\n\n"
+        "Review every enabled tool below. Call relevant tools using their declared inputs, "
+        "and mark any skipped tool with the reason. Follow up from search to detail when IDs exist. "
+        "Use FX and market context to qualify findings; keep them out of the opportunity count. "
+        "Report tool errors and coverage gaps, and cite an original source for each verified claim.\n\n"
+        f"Current enabled catalog:\n{available}"
+    )
+
+
 class InputPolicy(Middleware):
     def __init__(self, operations):
         self.operations = operations
@@ -156,9 +181,11 @@ def compose(catalog, specs, transports=None, locked_tools=None):
         }
 
     @server.prompt
-    def opportunity_workflow() -> str:
+    def opportunity_workflow(
+        objective: str = DEFAULT_OBJECTIVE,
+    ) -> str:
         """Guide eligibility-aware research using the tools available in this catalog."""
-        return WORKFLOW
+        return opportunity_prompt(catalog, objective)
 
     return server
 

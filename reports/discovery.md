@@ -29,3 +29,17 @@ Four OpenAPI documents returned HTTP 200. Three passed the source-identity check
 - Startup Qatar publishes startup funding information. QDB documents eligibility and its application process. [Startup Qatar](https://startupqatar.qa/en) · [QDB program](https://www.qdb.qa/en/Financing-And-Funding/Equity-And-Investment/Startup-Qatar-Investment-Program)
 - QSTP publishes incubation and accelerator information on its current domain. [QSTP programs](https://qstp.qa/joinus/)
 - Apify build URLs are supplied historical leads. Current actor docs use a token and describe run operations. Neither paid integration is authorized in the MVP. [Monaqasat actor API](https://apify.com/publicmoney/monaqasat-qatar-scraper/api) · [Ashghal actor API](https://apify.com/publicmoney/ashghal-qatar-tender-scraper/api)
+
+## Catalog expansion
+
+The locally refreshed registry now contains thirteen audited candidates. Live MCP smoke calls passed for all eight enabled upstream operations, using an explicitly configured trusted egress proxy in the workspace.
+
+| Source | Specification | Enabled tools | Scope |
+|---|---|---:|---|
+| Qatar Open Data | [Publisher OpenAPI 3.0.3](https://www.data.gov.qa/api/explore/v2.1/swagger.json) | 2 | Anonymous public dataset catalog and metadata. Qatar Open Data attribution applies. |
+| Invest Qatar | [Publisher OpenAPI](https://invest-qa.relayto.com/openapi.json) | 2 | Publication search and document details. |
+| Frankfurter | [Publisher OpenAPI 3.1.2](https://api.frankfurter.dev/v2/openapi.json) | 4 | Dated currency pair, provider-specific rate, currency metadata, and provider metadata. |
+| Qatar Central Bank Open Finance | [Publisher specifications](https://github.com/qcb-open-finance/standards-docs/tree/abb567a37cfb8daa235998ca71ce2de447074bcc/openapi) | 0 | Regulated account, consent, and payments workflows. The account-information contract is cataloged for audit. |
+| UN Comtrade public preview | [Community OpenAPI 3.2](https://artifacts.apis.io/un-comtrade/openapi/un-comtrade-public-preview-api-openapi.yml) | 0 | Importer version unsupported. Commercial automation terms need review. [UN license](https://comtrade.un.org/en/license-agreement) |
+
+QNAS exposes REST documentation without a verified machine-readable spec. IMF's Swagger console requires sign-in. Open-Meteo's published spec covers weather and its free hosted tier limits use to noncommercial purposes. No additional authorized API spec was verified for direct Qatari tender, grant, or funding listings.

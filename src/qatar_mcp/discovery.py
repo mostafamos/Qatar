@@ -12,7 +12,7 @@ import yaml
 
 from .policy import METHODS, origin, rejection, safe_path
 from .registry import digest, encode, load, write_atomic
-from .server import generated_manifest
+from .server import generated_manifest, opportunity_prompt
 
 MAX_SPEC = 3_000_000
 MIME = {
@@ -277,7 +277,10 @@ async def fetch_spec(client, url):
         if status != 200:
             raise FetchFailure(status, f"Specification HTTP {status}; no retry")
         content_type = response.headers.get("content-type", "").split(";", 1)[0].lower()
-        if content_type not in MIME:
+        plain_yaml = content_type == "text/plain" and urlsplit(url).path.endswith(
+            (".yaml", ".yml")
+        )
+        if content_type not in MIME and not plain_yaml:
             raise FetchFailure(status, "Unsupported spec content type")
         if response.headers.get("content-encoding", "identity") != "identity":
             raise FetchFailure(status, "Compressed specification is unsupported")
@@ -385,6 +388,7 @@ def freeze(root, catalog, manifest, snapshots=(), *, expected_lock=None):
         "providers.yml": raw,
         "tools.json": tools,
         "discovery.md": report(catalog).encode(),
+        "opportunity-prompt.md": (opportunity_prompt(catalog) + "\n").encode(),
         "registry.lock.json": encode(lock),
     }
     root.mkdir(parents=True, exist_ok=True)

@@ -2,7 +2,7 @@
 
 An independent Python prototype for evidence-based research on Qatar business opportunities. One Streamable HTTP endpoint exposes a frozen MCP catalog and a workflow prompt. The project has no government affiliation.
 
-The checked-in catalog includes eight Qatar sources and two third-party scraper candidates. Its only tool is `opportunity_sources`. A separate, explicitly provisioned local catalog can expose two documented Invest Qatar publication reads. Tender listings, funded pilots and financing feeds remain unavailable through the MCP. See the [source audit](reports/discovery.md) and [implementation report](reports/IMPLEMENTATION_SUMMARY.md).
+The checked-in catalog includes eight Qatar sources and two third-party scraper candidates. Its only tool is `opportunity_sources`. A separate, explicitly provisioned local catalog exposes reviewed reads across Invest Qatar publications, the Qatar Open Data catalog, and Frankfurter exchange-rate references. Tender listings, funded pilots and financing feeds remain unavailable through the MCP. See the [source audit](reports/discovery.md) and [implementation report](reports/IMPLEMENTATION_SUMMARY.md).
 
 ## Install and validate
 
@@ -60,7 +60,7 @@ python -m qatar_mcp.cli --registry .private-registry list-tools
 python -m qatar_mcp.cli --registry .private-registry serve --host 127.0.0.1 --port 8000
 ```
 
-The PowerShell equivalents use `& $Py -m` in place of `python -m`. The command without `--registry` uses the existing checked-in lock and performs zero upstream requests. After successful local provisioning, the catalog should include `invest_qatar_searchSite`, `invest_qatar_getContent` and `opportunity_sources`. Review the freshly generated statuses if a spec fetch fails. Keep this directory private and use a network authorized to reach the providers. Runtime public egress must permit outbound HTTPS to DNS-validated public addresses. This MVP has no authenticated provider connector.
+The PowerShell equivalents use `& $Py -m` in place of `python -m`. The command without `--registry` uses the existing checked-in lock and performs zero upstream requests. After successful local provisioning, inspect the expanded catalog with `list-tools`. The reviewed catalog contains eight upstream tools and the local diagnostic. Review the freshly generated statuses if a spec fetch fails. Keep this directory private and use a network authorized to reach the providers. Runtime public egress must permit outbound HTTPS to DNS-validated public addresses. This MVP has no authenticated provider connector.
 
 For a separately authorized owner smoke test, call `invest_qatar_searchSite` once in Inspector with `{"q":"investment incentives","limit":3}`, then open one matching publication if the result supplies a valid content slug. Expect source provenance on success or a structured error. Check the original publication for date, currency and eligibility. No applications or paid operations are available.
 
@@ -88,3 +88,9 @@ Startup checks local hashes, imports filtered specs with FastMCP, mounts one nam
 Each provider has at most two in-flight requests and 12 upstream attempts per minute per process. One call returns at most one page within a 64 KB upstream body budget. Explicit page size is capped at 25 and page/offset at 1,000. A 401 or 403 pauses that provider until restart. A 429 observes `Retry-After` with a 60-second fallback. Repeated network and server errors trip a configurable circuit breaker (`failure_limit`, `cooldown_seconds` in candidate YAML). Caching is off by default. Enable it with `cache_seconds` (up to 60 seconds) only if the source permits it. Cache entries retain the original retrieval timestamp.
 
 The prototype's permitted public reads can provide investment and program publication evidence. The client must report missing fields and missing coverage. There is no unified search over procurement and grant feeds in this release.
+
+### Cross-source insight prompt
+
+Use [the prompt template](examples/cross-source-insight.md) or request the MCP prompt `opportunity_workflow` with your objective. It includes every enabled provider and tool in the loaded registry. Discovery also regenerates `opportunity-prompt.md` inside the selected registry directory.
+
+Managed environments that require an outbound proxy can opt in with `QATAR_MCP_USE_HTTPS_PROXY=1` and an operator-configured `HTTPS_PROXY`. The trusted proxy must enforce public destination policy. TLS verification and application-level origin and route checks still apply. Direct DNS pinning remains the default.
