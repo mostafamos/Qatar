@@ -1,0 +1,87 @@
+fixture: false
+providers:
+  - id: qatar_open_data
+    display_name: Qatar Open Data
+    source_type: official
+    source_home: https://www.data.gov.qa/
+    category: market intelligence
+    status: unverified
+    spec_url: https://www.data.gov.qa/api/explore/v2.1/swagger.json
+    allowed_origins: [https://www.data.gov.qa]
+    approved_get: []
+    audit: "Portal HTTP 302 to homepage, then 200. Huwise Explore API spec declares an API key for all routes. Anonymous access, dataset rights and costs were not verified for this deployment. Candidate uses are dataset catalog and records for market context. Bulk exports are excluded."
+  - id: invest_qatar
+    display_name: Invest Qatar publication platform
+    source_type: official_publisher_hosted
+    source_home: https://www.invest.qa/
+    category: investment and program publications
+    status: unverified
+    spec_url: https://invest-qa.relayto.com/openapi.json
+    allowed_origins: [https://invest-qa.relayto.com]
+    selected_base: https://invest-qa.relayto.com/api/site/v1
+    approved_get: [/search, "/contents/{contentSlug}"]
+    audit: "Official homepage HTTP 301 to /en, then 200. The RELAYTO developer guide documents public keyless reads of Invest Qatar publications. No paid job is needed for search or content. Redistribution of the spec and document content was not established. Search and content are publication evidence with no structured incentive or deadlines guarantee."
+  - id: monaqasat
+    display_name: Monaqasat
+    source_type: official
+    source_home: https://monaqasat.mof.gov.qa/
+    category: government procurement
+    status: unverified
+    audit: "Portal probe HTTP 503. Hukoomi documents a free browser bid search. MoF guides cover bidding and vendor sign-in. No public native REST specification, integration rights, API credentials or API costs were verified."
+  - id: ashghal
+    display_name: Ashghal Public Works Authority
+    source_type: official
+    source_home: https://www.ashghal.gov.qa/
+    category: public works procurement
+    status: not_found
+    audit: "Homepage HTTP 302 to Arabic site, then 200. Official tender overview and participation terms describe web search and registration for bidding. No documented public REST spec, API permissions, authentication or cost model was found."
+  - id: qdb
+    display_name: Qatar Development Bank
+    source_type: official
+    source_home: https://www.qdb.qa/
+    category: SME finance
+    status: not_found
+    audit: "Homepage HTTP 200 and official financing product documentation found. No documented public REST spec, API access terms, authentication or cost model was found."
+  - id: qoi
+    display_name: Qatar Open Innovation
+    source_type: official
+    source_home: https://qoi.qrdi.org.qa/en/terms
+    category: funded innovation pilots
+    status: unverified
+    audit: "Candidate www.qoi.qa was denied by the connection layer (no HTTP response from origin). QRDI QOI terms returned HTTP 200 at qoi.qrdi.org.qa and the QRDI Innoget partner page describes the program. The www.qoi.qa alias and a permitted REST integration, credentials and costs were not established."
+  - id: startup_qatar
+    display_name: Startup Qatar
+    source_type: official
+    source_home: https://startupqatar.qa/
+    category: startup funding and incentives
+    status: not_found
+    audit: "Homepage HTTP 302 to /en, then 200. Invest Qatar initiative site and QDB program documentation found. No documented public REST spec, API access terms, authentication or cost model was found."
+  - id: qstp
+    display_name: Qatar Science and Technology Park
+    source_type: official
+    source_home: https://qstp.org.qa/
+    category: grants and incubation
+    status: not_found
+    audit: "Homepage HTTP 301 to qstp.qa, then 200. Official program pages found. No documented public REST spec, API access terms, authentication or cost model was found."
+  - id: apify_monaqasat
+    display_name: Apify Monaqasat scraper
+    source_type: third_party
+    source_home: https://apify.com/publicmoney/monaqasat-qatar-scraper/api
+    category: government procurement
+    status: unverified
+    paid: true
+    spec_url: https://api.apify.com/v2/actors/YAw3UFJyVcaCXdkDX/builds/QxnKMzCaHdhpD4bmk/openapi.json
+    allowed_origins: [https://api.apify.com]
+    expected_path_prefix: /acts/publicmoney~monaqasat-qatar-scraper/
+    audit: "Actor API documentation HTTP 200 under publicmoney. The supplied build spec returned three actor job routes under automatic~qatar-tenders-scraper, which differs from the listed actor slug. Identity continuity is unverified. Apify token and possible usage charges apply. No jobs were run."
+  - id: apify_ashghal
+    display_name: Apify Ashghal scraper
+    source_type: third_party
+    source_home: https://apify.com/publicmoney/ashghal-qatar-tender-scraper/api
+    category: public works procurement
+    status: unverified
+    paid: true
+    spec_url: https://api.apify.com/v2/actors/Xh7nokLVj7PTQvnrB/builds/4agxQArm7eJBj4MbI/openapi.json
+    allowed_origins: [https://api.apify.com]
+    expected_path_prefix: /acts/publicmoney~ashghal-qatar-tender-scraper/
+    audit: "Actor API documentation HTTP 200. The supplied build spec returned three job routes matching the publicmoney actor. Current build parity is unverified. Apify token and possible usage charges apply. No jobs were run. A separate budget, explicit approval and provenance review are required."

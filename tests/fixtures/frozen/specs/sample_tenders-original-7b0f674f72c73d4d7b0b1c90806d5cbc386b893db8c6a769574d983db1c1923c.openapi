@@ -1,0 +1,27 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Synthetic tender service", "version": "1.0"},
+  "servers": [{"url": "https://example.com/v1"}],
+  "paths": {
+    "/tenders": {"get": {
+      "operationId": "lookup",
+      "parameters": [{"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 10}}],
+      "responses": {"200": {"description": "Synthetic response"}}
+    }},
+    "/tenders/{id}": {
+      "parameters": [{"$ref": "#/components/parameters/TenderId"}, {"name": "lang", "in": "query", "schema": {"type": "string"}}],
+      "get": {
+        "operationId": "lookup",
+        "parameters": [{"name": "lang", "in": "query", "schema": {"type": "string", "enum": ["ar", "en"]}}],
+        "responses": {"200": {"description": "Synthetic response"}}
+      }
+    },
+    "/status": {"get": {"responses": {"200": {"description": "Synthetic response"}}}},
+    "/write": {"post": {"responses": {"200": {"description": "Synthetic response"}}}},
+    "/secret": {"get": {"security": [{"apiKey": []}], "responses": {"200": {"description": "Synthetic response"}}}},
+    "/external": {"get": {"responses": {"200": {"$ref": "https://example.net/other.yml"}}}}
+  },
+  "components": {
+    "parameters": {"TenderId": {"name": "id", "in": "path", "required": true, "schema": {"type": "string", "minLength": 1}}}
+  }
+}

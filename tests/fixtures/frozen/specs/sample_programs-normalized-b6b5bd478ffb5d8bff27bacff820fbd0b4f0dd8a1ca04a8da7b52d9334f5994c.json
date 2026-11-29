@@ -1,0 +1,59 @@
+{
+  "info": {
+    "title": "Synthetic Program Service",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/programs": {
+      "get": {
+        "description": "Synthetic Program Service | synthetic funding | Read GET /programs for source evidence.",
+        "operationId": "lookup",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {},
+                    "error": {},
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "provenance": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data",
+                    "error",
+                    "provenance"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Data or structured upstream error with provenance"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://example.org"
+    }
+  ]
+}

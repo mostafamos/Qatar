@@ -1,0 +1,509 @@
+schema_version: 1
+fixture: false
+audited_at: '2026-11-29T03:12:06.183538+00:00'
+providers:
+- id: qatar_open_data
+  display_name: Qatar Open Data
+  source_type: official
+  source_home: https://www.data.gov.qa/
+  category: market intelligence
+  status: verified_spec
+  spec_url: https://www.data.gov.qa/api/explore/v2.1/swagger.json
+  allowed_origins:
+  - https://www.data.gov.qa
+  approved_get: []
+  audit: Portal HTTP 302 to homepage, then 200. Huwise Explore API spec declares an
+    API key for all routes. Anonymous access, dataset rights and costs were not verified
+    for this deployment. Candidate uses are dataset catalog and records for market
+    context. Bulk exports are excluded.
+  operations:
+  - operation_id: getDatasets
+    tool_name: qatar_open_data_getDatasets
+    method: GET
+    path: /catalog/datasets
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets/get
+    server_urls: &id001
+    - https://www.data.gov.qa/api/explore/v2.1
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: getDataset
+    tool_name: qatar_open_data_getDataset
+    method: GET
+    path: /catalog/datasets/{dataset_id}
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets~1{dataset_id}/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: getDatasetAttachments
+    tool_name: qatar_open_data_getDatasetAttachments
+    method: GET
+    path: /catalog/datasets/{dataset_id}/attachments
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets~1{dataset_id}~1attachments/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: listDatasetExportFormats
+    tool_name: qatar_open_data_listDatasetExportFormats
+    method: GET
+    path: /catalog/datasets/{dataset_id}/exports
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets~1{dataset_id}~1exports/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: exportRecordsCSV
+    tool_name: qatar_open_data_exportRecordsCSV
+    method: GET
+    path: /catalog/datasets/{dataset_id}/exports/csv
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets~1{dataset_id}~1exports~1csv/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: exportRecordsGPX
+    tool_name: qatar_open_data_exportRecordsGPX
+    method: GET
+    path: /catalog/datasets/{dataset_id}/exports/gpx
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets~1{dataset_id}~1exports~1gpx/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: exportRecordsParquet
+    tool_name: qatar_open_data_exportRecordsParquet
+    method: GET
+    path: /catalog/datasets/{dataset_id}/exports/parquet
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets~1{dataset_id}~1exports~1parquet/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: exportRecords
+    tool_name: qatar_open_data_exportRecords
+    method: GET
+    path: /catalog/datasets/{dataset_id}/exports/{format}
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets~1{dataset_id}~1exports~1{format}/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: getRecordsFacets
+    tool_name: qatar_open_data_getRecordsFacets
+    method: GET
+    path: /catalog/datasets/{dataset_id}/facets
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets~1{dataset_id}~1facets/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: getRecords
+    tool_name: qatar_open_data_getRecords
+    method: GET
+    path: /catalog/datasets/{dataset_id}/records
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets~1{dataset_id}~1records/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: getRecord
+    tool_name: qatar_open_data_getRecord
+    method: GET
+    path: /catalog/datasets/{dataset_id}/records/{record_id}
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1datasets~1{dataset_id}~1records~1{record_id}/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: listExportFormats
+    tool_name: qatar_open_data_listExportFormats
+    method: GET
+    path: /catalog/exports
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1exports/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: exportCatalogCSV
+    tool_name: qatar_open_data_exportCatalogCSV
+    method: GET
+    path: /catalog/exports/csv
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1exports~1csv/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: exportCatalogDCAT
+    tool_name: qatar_open_data_exportCatalogDCAT
+    method: GET
+    path: /catalog/exports/dcat{dcat_ap_format}
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1exports~1dcat{dcat_ap_format}/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: exportDatasets
+    tool_name: qatar_open_data_exportDatasets
+    method: GET
+    path: /catalog/exports/{format}
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1exports~1{format}/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  - operation_id: getDatasetsFacets
+    tool_name: qatar_open_data_getDatasetsFacets
+    method: GET
+    path: /catalog/facets
+    category: market intelligence
+    source_spec_pointer: /paths/~1catalog~1facets/get
+    server_urls: *id001
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: The spec declares authentication
+  spec_http: 200
+  openapi: 3.0.3
+  base_url: https://www.data.gov.qa/api/explore/v2.1
+  original_sha256: 3730cfc519611f19812ec4c19a1db3e3c0d28563a022b2d1131c63125a8b2504
+  normalized_sha256: 37dfdcf55a5a4f7b2f987c09a3caadb5b0be09f72cb544c5328851cf2c922c9d
+- id: invest_qatar
+  display_name: Invest Qatar publication platform
+  source_type: official_publisher_hosted
+  source_home: https://www.invest.qa/
+  category: investment and program publications
+  status: verified_spec
+  spec_url: https://invest-qa.relayto.com/openapi.json
+  allowed_origins:
+  - https://invest-qa.relayto.com
+  selected_base: https://invest-qa.relayto.com/api/site/v1
+  approved_get:
+  - /search
+  - /contents/{contentSlug}
+  audit: Official homepage HTTP 301 to /en, then 200. The RELAYTO developer guide
+    documents public keyless reads of Invest Qatar publications. No paid job is needed
+    for search or content. Redistribution of the spec and document content was not
+    established. Search and content are publication evidence with no structured incentive
+    or deadlines guarantee.
+  operations:
+  - operation_id: getSite
+    tool_name: invest_qatar_getSite
+    method: GET
+    path: /
+    category: investment and program publications
+    source_spec_pointer: /paths/~1/get
+    server_urls: &id002
+    - https://invest-qa.relayto.com/api/site/v1
+    - https://invest-qa.relayto.com/api/site/sandbox/v1
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Route lacks explicit opportunity and read-only approval
+  - operation_id: listContents
+    tool_name: invest_qatar_listContents
+    method: GET
+    path: /contents
+    category: investment and program publications
+    source_spec_pointer: /paths/~1contents/get
+    server_urls: *id002
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Route lacks explicit opportunity and read-only approval
+  - operation_id: getContent
+    tool_name: invest_qatar_getContent
+    method: GET
+    path: /contents/{contentSlug}
+    category: investment and program publications
+    source_spec_pointer: /paths/~1contents~1{contentSlug}/get
+    server_urls: *id002
+    approved: true
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Provision the reviewed spec in a private local registry
+  - operation_id: createExport
+    tool_name: invest_qatar_createExport
+    method: POST
+    path: /exports
+    category: investment and program publications
+    source_spec_pointer: /paths/~1exports/post
+    server_urls: *id002
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Only reviewed GET routes are supported
+  - operation_id: getExport
+    tool_name: invest_qatar_getExport
+    method: GET
+    path: /exports/{exportId}
+    category: investment and program publications
+    source_spec_pointer: /paths/~1exports~1{exportId}/get
+    server_urls: *id002
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Path or operation scope is excluded
+  - operation_id: listHubs
+    tool_name: invest_qatar_listHubs
+    method: GET
+    path: /hubs
+    category: investment and program publications
+    source_spec_pointer: /paths/~1hubs/get
+    server_urls: *id002
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Route lacks explicit opportunity and read-only approval
+  - operation_id: getHub
+    tool_name: invest_qatar_getHub
+    method: GET
+    path: /hubs/{hubSlug}
+    category: investment and program publications
+    source_spec_pointer: /paths/~1hubs~1{hubSlug}/get
+    server_urls: *id002
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Route lacks explicit opportunity and read-only approval
+  - operation_id: listHubItems
+    tool_name: invest_qatar_listHubItems
+    method: GET
+    path: /hubs/{hubSlug}/items
+    category: investment and program publications
+    source_spec_pointer: /paths/~1hubs~1{hubSlug}~1items/get
+    server_urls: *id002
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Route lacks explicit opportunity and read-only approval
+  - operation_id: listPages
+    tool_name: invest_qatar_listPages
+    method: GET
+    path: /pages
+    category: investment and program publications
+    source_spec_pointer: /paths/~1pages/get
+    server_urls: *id002
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Route lacks explicit opportunity and read-only approval
+  - operation_id: searchSite
+    tool_name: invest_qatar_searchSite
+    method: GET
+    path: /search
+    category: investment and program publications
+    source_spec_pointer: /paths/~1search/get
+    server_urls: *id002
+    approved: true
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Provision the reviewed spec in a private local registry
+  spec_http: 200
+  openapi: 3.1.0
+  base_url: https://invest-qa.relayto.com/api/site/v1
+  original_sha256: 5702b10bd2732268b0bc059e69b8fd10302aa21222421abe47638e9fe9e9981e
+  normalized_sha256: 2df5ab0534aed6279e3721a029008dbd2fe1c518ab33bf7e094e9e05f14246b6
+- id: monaqasat
+  display_name: Monaqasat
+  source_type: official
+  source_home: https://monaqasat.mof.gov.qa/
+  category: government procurement
+  status: unverified
+  audit: Portal probe HTTP 503. Hukoomi documents a free browser bid search. MoF guides
+    cover bidding and vendor sign-in. No public native REST specification, integration
+    rights, API credentials or API costs were verified.
+  operations: []
+- id: ashghal
+  display_name: Ashghal Public Works Authority
+  source_type: official
+  source_home: https://www.ashghal.gov.qa/
+  category: public works procurement
+  status: not_found
+  audit: Homepage HTTP 302 to Arabic site, then 200. Official tender overview and
+    participation terms describe web search and registration for bidding. No documented
+    public REST spec, API permissions, authentication or cost model was found.
+  operations: []
+- id: qdb
+  display_name: Qatar Development Bank
+  source_type: official
+  source_home: https://www.qdb.qa/
+  category: SME finance
+  status: not_found
+  audit: Homepage HTTP 200 and official financing product documentation found. No
+    documented public REST spec, API access terms, authentication or cost model was
+    found.
+  operations: []
+- id: qoi
+  display_name: Qatar Open Innovation
+  source_type: official
+  source_home: https://qoi.qrdi.org.qa/en/terms
+  category: funded innovation pilots
+  status: unverified
+  audit: Candidate www.qoi.qa was denied by the connection layer (no HTTP response
+    from origin). QRDI QOI terms returned HTTP 200 at qoi.qrdi.org.qa and the QRDI
+    Innoget partner page describes the program. The www.qoi.qa alias and a permitted
+    REST integration, credentials and costs were not established.
+  operations: []
+- id: startup_qatar
+  display_name: Startup Qatar
+  source_type: official
+  source_home: https://startupqatar.qa/
+  category: startup funding and incentives
+  status: not_found
+  audit: Homepage HTTP 302 to /en, then 200. Invest Qatar initiative site and QDB
+    program documentation found. No documented public REST spec, API access terms,
+    authentication or cost model was found.
+  operations: []
+- id: qstp
+  display_name: Qatar Science and Technology Park
+  source_type: official
+  source_home: https://qstp.org.qa/
+  category: grants and incubation
+  status: not_found
+  audit: Homepage HTTP 301 to qstp.qa, then 200. Official program pages found. No
+    documented public REST spec, API access terms, authentication or cost model was
+    found.
+  operations: []
+- id: apify_monaqasat
+  display_name: Apify Monaqasat scraper
+  source_type: third_party
+  source_home: https://apify.com/publicmoney/monaqasat-qatar-scraper/api
+  category: government procurement
+  status: unverified
+  paid: true
+  spec_url: https://api.apify.com/v2/actors/YAw3UFJyVcaCXdkDX/builds/QxnKMzCaHdhpD4bmk/openapi.json
+  allowed_origins:
+  - https://api.apify.com
+  expected_path_prefix: /acts/publicmoney~monaqasat-qatar-scraper/
+  audit: Actor API documentation HTTP 200 under publicmoney. The supplied build spec
+    returned three actor job routes under automatic~qatar-tenders-scraper, which differs
+    from the listed actor slug. Identity continuity is unverified. Apify token and
+    possible usage charges apply. No jobs were run.
+  operations:
+  - operation_id: run-sync-automatic-qatar-tenders-scraper
+    tool_name: apify_monaqasat_run_sync_automatic_qatar_tenders_scrap
+    method: POST
+    path: /acts/automatic~qatar-tenders-scraper/run-sync
+    category: government procurement
+    source_spec_pointer: /paths/~1acts~1automatic~0qatar-tenders-scraper~1run-sync/post
+    server_urls: &id003
+    - https://api.apify.com/v2
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Only reviewed GET routes are supported
+  - operation_id: run-sync-get-dataset-items-automatic-qatar-tenders-scraper
+    tool_name: apify_monaqasat_run_sync_get_dataset_items_automatic_q
+    method: POST
+    path: /acts/automatic~qatar-tenders-scraper/run-sync-get-dataset-items
+    category: government procurement
+    source_spec_pointer: /paths/~1acts~1automatic~0qatar-tenders-scraper~1run-sync-get-dataset-items/post
+    server_urls: *id003
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Only reviewed GET routes are supported
+  - operation_id: runs-sync-automatic-qatar-tenders-scraper
+    tool_name: apify_monaqasat_runs_sync_automatic_qatar_tenders_scra
+    method: POST
+    path: /acts/automatic~qatar-tenders-scraper/runs
+    category: government procurement
+    source_spec_pointer: /paths/~1acts~1automatic~0qatar-tenders-scraper~1runs/post
+    server_urls: *id003
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Only reviewed GET routes are supported
+  spec_http: 200
+  openapi: 3.0.1
+  base_url: https://api.apify.com/v2
+  discovery_error: Spec routes do not match the documented actor identity
+  original_sha256: b93d3222dc9feb9f36556e1e222584d44c4aefddd6fb6f811d97870d371cbc87
+  normalized_sha256: b635e0a8d8954701bdd22ae568b80109bb227213bb7a28e5558f4baf00375718
+- id: apify_ashghal
+  display_name: Apify Ashghal scraper
+  source_type: third_party
+  source_home: https://apify.com/publicmoney/ashghal-qatar-tender-scraper/api
+  category: public works procurement
+  status: verified_spec
+  paid: true
+  spec_url: https://api.apify.com/v2/actors/Xh7nokLVj7PTQvnrB/builds/4agxQArm7eJBj4MbI/openapi.json
+  allowed_origins:
+  - https://api.apify.com
+  expected_path_prefix: /acts/publicmoney~ashghal-qatar-tender-scraper/
+  audit: Actor API documentation HTTP 200. The supplied build spec returned three
+    job routes matching the publicmoney actor. Current build parity is unverified.
+    Apify token and possible usage charges apply. No jobs were run. A separate budget,
+    explicit approval and provenance review are required.
+  operations:
+  - operation_id: run-sync-publicmoney-ashghal-qatar-tender-scraper
+    tool_name: apify_ashghal_run_sync_publicmoney_ashghal_qatar_ten
+    method: POST
+    path: /acts/publicmoney~ashghal-qatar-tender-scraper/run-sync
+    category: public works procurement
+    source_spec_pointer: /paths/~1acts~1publicmoney~0ashghal-qatar-tender-scraper~1run-sync/post
+    server_urls: &id004
+    - https://api.apify.com/v2
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Only reviewed GET routes are supported
+  - operation_id: run-sync-get-dataset-items-publicmoney-ashghal-qatar-tender-scraper
+    tool_name: apify_ashghal_run_sync_get_dataset_items_publicmoney
+    method: POST
+    path: /acts/publicmoney~ashghal-qatar-tender-scraper/run-sync-get-dataset-items
+    category: public works procurement
+    source_spec_pointer: /paths/~1acts~1publicmoney~0ashghal-qatar-tender-scraper~1run-sync-get-dataset-items/post
+    server_urls: *id004
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Only reviewed GET routes are supported
+  - operation_id: runs-sync-publicmoney-ashghal-qatar-tender-scraper
+    tool_name: apify_ashghal_runs_sync_publicmoney_ashghal_qatar_te
+    method: POST
+    path: /acts/publicmoney~ashghal-qatar-tender-scraper/runs
+    category: public works procurement
+    source_spec_pointer: /paths/~1acts~1publicmoney~0ashghal-qatar-tender-scraper~1runs/post
+    server_urls: *id004
+    approved: false
+    execution_status: not_live_tested
+    enabled: false
+    disable_reason: Only reviewed GET routes are supported
+  spec_http: 200
+  openapi: 3.0.1
+  base_url: https://api.apify.com/v2
+  original_sha256: 6b8bb6a88b28d4836539d0c54ce3608544261bbba612bb9ab556cf2e32a7d92a
+  normalized_sha256: 5e4bb6a36bd18a03a3406057fcc3e45e6ba35311cc6fa9421ce86334dd45a422

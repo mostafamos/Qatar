@@ -1,0 +1,28 @@
+fixture: true
+providers:
+  - id: sample_tenders
+    display_name: Synthetic Tender Service
+    source_type: synthetic
+    source_home: https://example.com
+    status: unverified
+    category: synthetic procurement
+    spec_url: https://example.com/openapi.json
+    allowed_origins: [https://example.com]
+    approved_get: ["/tenders/{id}", /tenders, /status, /write, /secret, /external]
+    cache_seconds: 15
+    fixture_response:
+      title: Synthetic AI tender
+      url: https://example.com/synthetic-tender
+  - id: sample_programs
+    display_name: Synthetic Program Service
+    source_type: synthetic
+    source_home: https://example.org
+    status: unverified
+    category: synthetic funding
+    spec_url: https://example.org/openapi.yml
+    allowed_origins: [https://example.org]
+    approved_get: [/programs]
+    fixture_response:
+      items:
+        - title: Synthetic Pilot Program
+          sourceUrl: https://example.org/synthetic-pilot

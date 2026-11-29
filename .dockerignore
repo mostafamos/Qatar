@@ -1,0 +1,6 @@
+.git
+.venv
+.private-registry
+registry/specs/*
+__pycache__
+.env

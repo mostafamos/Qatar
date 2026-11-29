@@ -1,0 +1,242 @@
+schema_version: 1
+fixture: true
+audited_at: '2026-11-29T03:12:15.267000+00:00'
+providers:
+- id: sample_tenders
+  display_name: Synthetic Tender Service
+  source_type: synthetic
+  source_home: https://example.com
+  status: verified_spec
+  category: synthetic procurement
+  spec_url: https://example.com/openapi.json
+  allowed_origins:
+  - https://example.com
+  approved_get:
+  - /tenders/{id}
+  - /tenders
+  - /status
+  - /write
+  - /secret
+  - /external
+  cache_seconds: 15
+  fixture_response:
+    title: Synthetic AI tender
+    url: https://example.com/synthetic-tender
+  operations:
+  - operation_id: get_external
+    tool_name: sample_tenders_get_external
+    method: GET
+    path: /external
+    source_spec_pointer: /paths/~1external/get
+    summary: ''
+    description: ''
+    category: synthetic procurement
+    security: []
+    parameters: []
+    request_body: null
+    responses: {}
+    server_urls: &id001
+    - https://example.com/v1
+    enabled: false
+    approved: false
+    execution_status: not_live_tested
+    disable_reason: External reference requires a separately approved snapshot
+  - operation_id: get_secret
+    tool_name: sample_tenders_get_secret
+    method: GET
+    path: /secret
+    source_spec_pointer: /paths/~1secret/get
+    summary: ''
+    description: ''
+    category: synthetic procurement
+    security:
+    - apiKey: []
+    parameters: []
+    request_body: null
+    responses:
+      '200':
+        description: Synthetic response
+    server_urls: *id001
+    enabled: false
+    approved: false
+    execution_status: not_live_tested
+    disable_reason: The spec declares authentication
+  - operation_id: get_status
+    tool_name: sample_tenders_get_status
+    method: GET
+    path: /status
+    source_spec_pointer: /paths/~1status/get
+    summary: ''
+    description: ''
+    category: synthetic procurement
+    security: []
+    parameters: []
+    request_body: null
+    responses:
+      '200':
+        description: Synthetic response
+    server_urls: *id001
+    enabled: true
+    approved: true
+    execution_status: not_live_tested
+    input_schema:
+      type: object
+      properties: {}
+      additionalProperties: false
+      required: []
+  - operation_id: lookup
+    tool_name: sample_tenders_lookup
+    method: GET
+    path: /tenders
+    source_spec_pointer: /paths/~1tenders/get
+    summary: ''
+    description: ''
+    category: synthetic procurement
+    security: []
+    parameters:
+    - name: limit
+      in: query
+      schema: &id002
+        type: integer
+        minimum: 1
+        maximum: 25
+        default: 10
+    request_body: null
+    responses:
+      '200':
+        description: Synthetic response
+    server_urls: *id001
+    enabled: true
+    approved: true
+    execution_status: not_live_tested
+    input_schema:
+      type: object
+      properties:
+        limit: *id002
+      additionalProperties: false
+      required: []
+  - operation_id: lookup
+    tool_name: sample_tenders_lookup_c69be1b47ca4
+    method: GET
+    path: /tenders/{id}
+    source_spec_pointer: /paths/~1tenders~1{id}/get
+    summary: ''
+    description: ''
+    category: synthetic procurement
+    security: []
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema: &id003
+        type: string
+        minLength: 1
+        maxLength: 128
+    - name: lang
+      in: query
+      schema: &id004
+        type: string
+        enum:
+        - ar
+        - en
+    request_body: null
+    responses:
+      '200':
+        description: Synthetic response
+    server_urls: *id001
+    enabled: true
+    approved: true
+    execution_status: not_live_tested
+    input_schema:
+      type: object
+      properties:
+        id: *id003
+        lang: *id004
+      additionalProperties: false
+      required:
+      - id
+  - operation_id: post_write
+    tool_name: sample_tenders_post_write
+    method: POST
+    path: /write
+    source_spec_pointer: /paths/~1write/post
+    summary: ''
+    description: ''
+    category: synthetic procurement
+    security: []
+    parameters: []
+    request_body: null
+    responses:
+      '200':
+        description: Synthetic response
+    server_urls: *id001
+    enabled: false
+    approved: false
+    execution_status: not_live_tested
+    disable_reason: Only reviewed GET routes are supported
+  spec_http: 200
+  openapi: 3.1.0
+  base_url: https://example.com/v1
+  original:
+    path: specs/sample_tenders-original-7b0f674f72c73d4d7b0b1c90806d5cbc386b893db8c6a769574d983db1c1923c.openapi
+    sha256: 7b0f674f72c73d4d7b0b1c90806d5cbc386b893db8c6a769574d983db1c1923c
+  normalized:
+    path: specs/sample_tenders-normalized-8b86a6b8531a079587936a993925233b36ec54402e59f5734405cdf43e861608.json
+    sha256: 8b86a6b8531a079587936a993925233b36ec54402e59f5734405cdf43e861608
+- id: sample_programs
+  display_name: Synthetic Program Service
+  source_type: synthetic
+  source_home: https://example.org
+  status: verified_spec
+  category: synthetic funding
+  spec_url: https://example.org/openapi.yml
+  allowed_origins:
+  - https://example.org
+  approved_get:
+  - /programs
+  fixture_response:
+    items:
+    - title: Synthetic Pilot Program
+      sourceUrl: https://example.org/synthetic-pilot
+  operations:
+  - operation_id: lookup
+    tool_name: sample_programs_lookup
+    method: GET
+    path: /programs
+    source_spec_pointer: /paths/~1programs/get
+    summary: ''
+    description: ''
+    category: synthetic funding
+    security: []
+    parameters:
+    - name: q
+      in: query
+      required: true
+      schema: &id005
+        type: string
+        minLength: 1
+    request_body: null
+    responses:
+      '200':
+        description: Synthetic response
+    server_urls:
+    - https://example.org
+    enabled: true
+    approved: true
+    execution_status: not_live_tested
+    input_schema:
+      type: object
+      properties:
+        q: *id005
+      additionalProperties: false
+      required:
+      - q
+  spec_http: 200
+  openapi: 3.0.3
+  base_url: https://example.org
+  original:
+    path: specs/sample_programs-original-24e22557e5a523646dd9cc156e7386c481530d8af56e545374caed0b2625190c.openapi
+    sha256: 24e22557e5a523646dd9cc156e7386c481530d8af56e545374caed0b2625190c
+  normalized:
+    path: specs/sample_programs-normalized-b6b5bd478ffb5d8bff27bacff820fbd0b4f0dd8a1ca04a8da7b52d9334f5994c.json
+    sha256: b6b5bd478ffb5d8bff27bacff820fbd0b4f0dd8a1ca04a8da7b52d9334f5994c

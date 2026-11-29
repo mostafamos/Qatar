@@ -1,0 +1,152 @@
+{
+  "info": {
+    "title": "Synthetic Tender Service",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/status": {
+      "get": {
+        "description": "Synthetic Tender Service | synthetic procurement | Read GET /status for source evidence.",
+        "operationId": "get_status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {},
+                    "error": {},
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "provenance": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data",
+                    "error",
+                    "provenance"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Data or structured upstream error with provenance"
+          }
+        }
+      }
+    },
+    "/tenders": {
+      "get": {
+        "description": "Synthetic Tender Service | synthetic procurement | Read GET /tenders for source evidence.",
+        "operationId": "lookup",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 10,
+              "maximum": 25,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {},
+                    "error": {},
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "provenance": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data",
+                    "error",
+                    "provenance"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Data or structured upstream error with provenance"
+          }
+        }
+      }
+    },
+    "/tenders/{id}": {
+      "get": {
+        "description": "Synthetic Tender Service | synthetic procurement | Read GET /tenders/{id} for source evidence.",
+        "operationId": "lookup_c69be1b47ca4",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "enum": [
+                "ar",
+                "en"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {},
+                    "error": {},
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "provenance": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "data",
+                    "error",
+                    "provenance"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Data or structured upstream error with provenance"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://example.com/v1"
+    }
+  ]
+}

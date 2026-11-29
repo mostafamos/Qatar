@@ -1,0 +1,63 @@
+[
+  {
+    "inputSchema": {
+      "properties": {
+        "q": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "q"
+      ],
+      "type": "object"
+    },
+    "name": "sample_programs_lookup"
+  },
+  {
+    "inputSchema": {
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "sample_tenders_get_status"
+  },
+  {
+    "inputSchema": {
+      "properties": {
+        "limit": {
+          "default": 10,
+          "maximum": 25.0,
+          "minimum": 1.0,
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "sample_tenders_lookup"
+  },
+  {
+    "inputSchema": {
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "lang": {
+          "enum": [
+            "ar",
+            "en"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "sample_tenders_lookup_c69be1b47ca4"
+  }
+]
