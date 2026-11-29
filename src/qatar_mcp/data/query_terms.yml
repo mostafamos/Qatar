@@ -1,0 +1,8 @@
+gaming:
+  triggers: [gaming, game, games, esports, ألعاب, الألعاب, الرياضات الإلكترونية]
+  exact: [gaming, game development, video games, esports, e-sports, interactive entertainment, digital content, تطوير الألعاب, ألعاب الفيديو, الرياضات الإلكترونية, المحتوى الرقمي]
+  adjacent: [toys, sports equipment, physical goods]
+ai:
+  triggers: [ai, artificial intelligence, machine learning, الذكاء الاصطناعي, تعلم الآلة]
+  exact: [artificial intelligence, machine learning, generative AI, analytics, automation, ICT, software development, الذكاء الاصطناعي, تعلم الآلة, التحول الرقمي]
+  adjacent: []

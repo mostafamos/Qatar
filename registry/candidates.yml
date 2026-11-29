@@ -8,8 +8,11 @@ providers:
     status: unverified
     spec_url: https://www.data.gov.qa/api/explore/v2.1/swagger.json
     allowed_origins: [https://www.data.gov.qa]
-    approved_get: []
-    audit: "Portal HTTP 302 to homepage, then 200. Huwise Explore API spec declares an API key for all routes. Anonymous access, dataset rights and costs were not verified for this deployment. Candidate uses are dataset catalog and records for market context. Bulk exports are excluded."
+    approved_get: [/catalog/datasets, "/catalog/datasets/{dataset_id}"]
+    anonymous_get:
+      /catalog/datasets: Verified anonymous bounded GET and official public data handbook.
+      "/catalog/datasets/{dataset_id}": Verified anonymous GET for public dataset metadata.
+    audit: "Qatar's Explore spec globally declares an API key. Anonymous GETs were verified for the public dataset catalog and dataset metadata. The catalog supports market research and is not a tender feed. Attribute the State of Qatar Open Data portal. Dataset rows and bulk exports remain disabled."
   - id: invest_qatar
     display_name: Invest Qatar publication platform
     source_type: official_publisher_hosted
@@ -85,3 +88,31 @@ providers:
     allowed_origins: [https://api.apify.com]
     expected_path_prefix: /acts/publicmoney~ashghal-qatar-tender-scraper/
     audit: "Actor API documentation HTTP 200. The supplied build spec returned three job routes matching the publicmoney actor. Current build parity is unverified. Apify token and possible usage charges apply. No jobs were run. A separate budget, explicit approval and provenance review are required."
+  - id: frankfurter
+    display_name: Frankfurter exchange-rate reference
+    source_type: public_reference
+    source_home: https://frankfurter.dev/
+    category: currency and budget evidence
+    status: unverified
+    spec_url: https://api.frankfurter.dev/v2/openapi.json
+    allowed_origins: [https://api.frankfurter.dev]
+    approved_get: ["/rate/{base}/{quote}", "/currency/{code}", "/providers/{provider}", "/providers/{provider}/rate/{base}/{quote}"]
+    audit: "Provider-published OpenAPI and keyless API. Includes dated exchange-rate evidence for QAR and provider metadata. Only bounded lookup routes are approved; broad rate series and listings remain disabled."
+  - id: qcb_open_finance
+    display_name: Qatar Central Bank Open Finance
+    source_type: official
+    source_home: https://qcb-open-finance.github.io/standards-docs/en/standards/apis/
+    category: regulated open banking
+    status: unverified
+    spec_url: https://raw.githubusercontent.com/qcb-open-finance/standards-docs/abb567a37cfb8daa235998ca71ce2de447074bcc/openapi/standards/qcb-standards-account-information-openapi.yaml
+    allowed_origins: [https://raw.githubusercontent.com]
+    audit: "Official standard publishes account information, authorization, payment and webhook schemas. This entry snapshots the account-information standard for audit. Its relative URL is a template, and sensitive account data requires regulated access and consent. Zero routes approved."
+  - id: un_comtrade
+    display_name: UN Comtrade public preview
+    source_type: public_reference
+    source_home: https://comtrade.un.org/en/api-docs
+    category: trade statistics
+    status: unverified
+    spec_url: https://artifacts.apis.io/un-comtrade/openapi/un-comtrade-public-preview-api-openapi.yml
+    allowed_origins: [https://artifacts.apis.io, https://comtradeapi.un.org]
+    audit: "Official public API documented. The accessible community-published specification uses OpenAPI 3.2; the native spec was not verified. UN license terms need review for automated commercial use. Zero routes approved."

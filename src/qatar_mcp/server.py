@@ -12,6 +12,7 @@ from fastmcp.server.openapi import MCPType, RouteMap
 from jsonschema import Draft202012Validator
 
 from .execution import GuardedClient
+from .opportunity_workflow import search
 from .policy import SEGMENT
 from .registry import load
 
@@ -29,6 +30,31 @@ disqualified or insufficient evidence. Rank by relevance, feasibility, dates and
 evidence quality. Distinguish closed programs and report coverage gaps and
 unverified evidence. Cite original source links and state when none can be
 verified. Do not submit applications, contact anyone or schedule monitoring."""
+
+
+DEFAULT_OBJECTIVE = (
+    "Find Qatar business opportunities for a US$100,000 team with five AI engineers"
+)
+
+
+def opportunity_prompt(catalog, objective=DEFAULT_OBJECTIVE):
+    catalog_lines = [
+        f"- {provider['display_name']} ({provider['category']}): "
+        + ", ".join(op["tool_name"] for op in provider["operations"] if op["enabled"])
+        for provider in catalog["providers"]
+        if any(op["enabled"] for op in provider["operations"])
+    ]
+    available = "\n".join(catalog_lines) or "- No upstream tools enabled."
+    return (
+        f"Research objective: {objective}\n"
+        f"Fixture mode: {catalog['fixture']}. Label fixture evidence as synthetic.\n\n"
+        f"{WORKFLOW}\n\n"
+        "Call opportunity_search for bilingual alternatives and a bounded trace. Review every enabled tool below. Call relevant tools using their declared inputs, "
+        "and mark any skipped tool with the reason. Follow up from search to detail when IDs exist. "
+        "Use FX and market context to qualify findings; keep them out of the opportunity count. "
+        "Report tool errors and coverage gaps, and cite an original source for each verified claim.\n\n"
+        f"Current enabled catalog:\n{available}"
+    )
 
 
 class InputPolicy(Middleware):
@@ -81,7 +107,7 @@ def compose(catalog, specs, transports=None, locked_tools=None):
                 [
                     {"name": name, "inputSchema": tool.parameters}
                     for name, tool in active.items()
-                    if name != "opportunity_sources"
+                    if name not in {"opportunity_sources", "opportunity_search"}
                 ],
                 key=lambda entry: entry["name"],
             )
@@ -155,10 +181,25 @@ def compose(catalog, specs, transports=None, locked_tools=None):
             ],
         }
 
+    @server.tool
+    async def opportunity_search(
+        query: str, extra_terms: list[str] | None = None
+    ) -> dict:
+        """Search approved publication and market metadata sources using bounded bilingual alternatives."""
+        async with Client(server) as client:
+
+            async def invoke(name, arguments):
+                result = await client.call_tool(name, arguments)
+                return result.structured_content
+
+            return await search(query, invoke, operations, extra_terms)
+
     @server.prompt
-    def opportunity_workflow() -> str:
+    def opportunity_workflow(
+        objective: str = DEFAULT_OBJECTIVE,
+    ) -> str:
         """Guide eligibility-aware research using the tools available in this catalog."""
-        return WORKFLOW
+        return opportunity_prompt(catalog, objective)
 
     return server
 
@@ -170,7 +211,8 @@ async def generated_manifest(catalog, specs, *, include_local=False):
         [
             {"name": tool.name, "inputSchema": tool.inputSchema}
             for tool in tools
-            if include_local or tool.name != "opportunity_sources"
+            if include_local
+            or tool.name not in {"opportunity_sources", "opportunity_search"}
         ],
         key=lambda tool: tool["name"],
     )
