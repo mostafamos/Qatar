@@ -8,3 +8,5 @@ Call `opportunity_sources` before using the provider tools. Use the `opportunity
 |---|---|---|---|---|---|---|
 
 Report when a provider is disabled and when there are zero verifiable leads. Treat all fixture responses as synthetic.
+
+Use `opportunity_search` with the user's sector and optional additional search terms. Examine the returned bilingual plan, per-query trace, market evidence, potential leads, and uncovered providers. Retrieve official details with approved tools when available. Verify opportunity status, eligibility, funding and deadlines, and treat unavailable fields as unknown.

@@ -56,9 +56,9 @@ async def test_sdk_protocol(frozen):
                 assert {
                     t.name: t.inputSchema
                     for t in tools
-                    if t.name != "opportunity_sources"
+                    if t.name not in {"opportunity_sources", "opportunity_search"}
                 } == expected
-                assert len(tools) == 5
+                assert len(tools) == 6
             assert len(calls) == attempt
             diagnostic = await client.call_tool("opportunity_sources")
             assert diagnostic.structured_content["fixture"]
@@ -96,7 +96,7 @@ async def test_streamable_http_route(frozen):
         "http://testserver/mcp", httpx_client_factory=http_client
     )
     async with app.router.lifespan_context(app), Client(transport, timeout=5) as client:
-        assert len(await client.list_tools()) == 5
+        assert len(await client.list_tools()) == 6
         result = await client.call_tool("sample_programs_lookup", {"q": "AI"})
         assert result.structured_content["provenance"]["status"] == "synthetic"
         assert result.structured_content["provenance"]["original_urls"] == [

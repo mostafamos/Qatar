@@ -12,6 +12,7 @@ from fastmcp.server.openapi import MCPType, RouteMap
 from jsonschema import Draft202012Validator
 
 from .execution import GuardedClient
+from .opportunity_workflow import search
 from .policy import SEGMENT
 from .registry import load
 
@@ -48,7 +49,7 @@ def opportunity_prompt(catalog, objective=DEFAULT_OBJECTIVE):
         f"Research objective: {objective}\n"
         f"Fixture mode: {catalog['fixture']}. Label fixture evidence as synthetic.\n\n"
         f"{WORKFLOW}\n\n"
-        "Review every enabled tool below. Call relevant tools using their declared inputs, "
+        "Call opportunity_search for bilingual alternatives and a bounded trace. Review every enabled tool below. Call relevant tools using their declared inputs, "
         "and mark any skipped tool with the reason. Follow up from search to detail when IDs exist. "
         "Use FX and market context to qualify findings; keep them out of the opportunity count. "
         "Report tool errors and coverage gaps, and cite an original source for each verified claim.\n\n"
@@ -106,7 +107,7 @@ def compose(catalog, specs, transports=None, locked_tools=None):
                 [
                     {"name": name, "inputSchema": tool.parameters}
                     for name, tool in active.items()
-                    if name != "opportunity_sources"
+                    if name not in {"opportunity_sources", "opportunity_search"}
                 ],
                 key=lambda entry: entry["name"],
             )
@@ -180,6 +181,19 @@ def compose(catalog, specs, transports=None, locked_tools=None):
             ],
         }
 
+    @server.tool
+    async def opportunity_search(
+        query: str, extra_terms: list[str] | None = None
+    ) -> dict:
+        """Search approved publication and market metadata sources using bounded bilingual alternatives."""
+        async with Client(server) as client:
+
+            async def invoke(name, arguments):
+                result = await client.call_tool(name, arguments)
+                return result.structured_content
+
+            return await search(query, invoke, operations, extra_terms)
+
     @server.prompt
     def opportunity_workflow(
         objective: str = DEFAULT_OBJECTIVE,
@@ -197,7 +211,8 @@ async def generated_manifest(catalog, specs, *, include_local=False):
         [
             {"name": tool.name, "inputSchema": tool.inputSchema}
             for tool in tools
-            if include_local or tool.name != "opportunity_sources"
+            if include_local
+            or tool.name not in {"opportunity_sources", "opportunity_search"}
         ],
         key=lambda tool: tool["name"],
     )

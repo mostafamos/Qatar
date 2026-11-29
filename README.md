@@ -94,3 +94,7 @@ The prototype's permitted public reads can provide investment and program public
 Use [the prompt template](examples/cross-source-insight.md) or request the MCP prompt `opportunity_workflow` with your objective. It includes every enabled provider and tool in the loaded registry. Discovery also regenerates `opportunity-prompt.md` inside the selected registry directory.
 
 Managed environments that require an outbound proxy can opt in with `QATAR_MCP_USE_HTTPS_PROXY=1` and an operator-configured `HTTPS_PROXY`. The trusted proxy must enforce public destination policy. TLS verification and application-level origin and route checks still apply. Direct DNS pinning remains the default.
+
+## Bounded opportunity search
+
+Call `opportunity_search` with a sector or short query and optional `extra_terms`. It expands reviewed English and Arabic vocabulary, searches the enabled publication and dataset catalog routes, and returns a trace, potential leads, and separate market metadata. The default run uses at most 12 query variants, one page per query, 30 upstream calls and 60 seconds. A provider denial or rate limit stops further calls to that provider. A publication search hit needs official detail and status verification. See [opportunity quality](reports/opportunity_quality.md) for coverage and remaining limitations.
